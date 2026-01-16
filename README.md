@@ -75,6 +75,309 @@ Sales show clear weekly and seasonal patterns
 Dealer region plays a major role in sales performance
 
 
+---
+ 📐 DAX Measures & Explanations (README Section)
+
+ 🔹 Base Measures (Foundation)
+
+1️⃣ TOTAL SALES
+
+```DAX
+TOTAL SALES =
+SUM ( car_data[Price ($)] )
+```
+
+**Explanation:**
+Calculates total revenue generated from all car sales.
+This is the **base measure** used in almost every other calculation.
+
+---
+
+ 2️⃣ TOTAL CARS SOLD
+
+```DAX
+TOTAL CARS SOLD =
+COUNT ( car_data[Car_id] )
+```
+
+**Explanation:**
+Counts the total number of cars sold.
+Each `Car_id` represents one completed sale.
+
+---
+ 3️⃣ AVG PRICE
+
+```DAX
+AVG PRICE =
+AVERAGE ( car_data[Price ($)] )
+```
+
+**Explanation:**
+Calculates the average selling price of cars.
+Useful to analyze pricing trends and customer purchasing power.
+
+---
+
+🔹 Time Intelligence – YTD (Year-To-Date)
+
+ 4️⃣ YTD TOTAL SALES
+
+```DAX
+YTD TOTAL SALES =
+TOTALYTD (
+    [TOTAL SALES],
+    Calendar[Date]
+)
+```
+
+**Explanation:**
+Calculates cumulative sales from the **start of the year up to the selected date**.
+
+---
+
+ 5️⃣ YTD CARS SOLD
+
+```DAX
+YTD CARS SOLD =
+TOTALYTD (
+    [TOTAL CARS SOLD],
+    Calendar[Date]
+)
+```
+
+**Explanation:**
+Shows how many cars have been sold so far in the current year.
+
+---
+
+ 6️⃣ YTD AVG PRICE
+
+```DAX
+YTD AVG PRICE =
+TOTALYTD (
+    [AVG PRICE],
+    Calendar[Date]
+)
+```
+
+**Explanation:**
+Tracks how the average selling price behaves across the year.
+
+---
+
+ 🔹 Time Intelligence – MTD (Month-To-Date)
+
+ 7️⃣ MTD TOTAL SALES
+
+```DAX
+MTD TOTAL SALES =
+TOTALMTD (
+    [TOTAL SALES],
+    Calendar[Date]
+)
+```
+
+**Explanation:**
+Calculates total sales for the current month only.
+
+---
+
+ 8️⃣ MTD CARS SOLD
+
+```DAX
+MTD CARS SOLD =
+TOTALMTD (
+    [TOTAL CARS SOLD],
+    Calendar[Date]
+)
+```
+
+**Explanation:**
+Counts how many cars were sold in the current month.
+
+---
+
+9️⃣ MTD AVG PRICE
+
+```DAX
+MTD AVG PRICE =
+TOTALMTD (
+    [AVG PRICE],
+    Calendar[Date]
+)
+```
+
+**Explanation:**
+Shows the average price of cars sold in the current month.
+
+---
+🔹 Previous Year (PYTD)
+
+ 🔟 PYTD TOTAL SALES
+
+```DAX
+PYTD TOTAL SALES =
+CALCULATE (
+    [TOTAL SALES],
+    SAMEPERIODLASTYEAR ( Calendar[Date] )
+)
+```
+
+**Explanation:**
+Calculates total sales for the **same period in the previous year**.
+
+---
+
+1️⃣1️⃣ PYTD CARS SOLD
+
+```DAX
+PYTD CARS SOLD =
+CALCULATE (
+    [TOTAL CARS SOLD],
+    SAMEPERIODLASTYEAR ( Calendar[Date] )
+)
+```
+
+**Explanation:**
+Used to compare current year performance with last year.
+
+---
+
+ 1️⃣2️⃣ PYTD AVG PRICE
+
+```DAX
+PYTD AVG PRICE =
+CALCULATE (
+    [AVG PRICE],
+    SAMEPERIODLASTYEAR ( Calendar[Date] )
+)
+```
+
+**Explanation:**
+Tracks average price for the same time period last year.
+
+---
+
+ 🔹 YoY (Year-over-Year) Growth Measures
+
+1️⃣3️⃣ YOY SALES GROWTH
+
+```DAX
+YOY SALES GROWTH =
+DIVIDE (
+    [YTD TOTAL SALES] - [PYTD TOTAL SALES],
+    [PYTD TOTAL SALES]
+)
+```
+
+**Explanation:**
+Shows percentage growth or decline in sales compared to last year.
+
+---
+
+ 1️⃣4️⃣ YOY CARS SOLD GROWTH
+
+```DAX
+YOY CARS SOLD GROWTH =
+DIVIDE (
+    [YTD CARS SOLD] - [PYTD CARS SOLD],
+    [PYTD CARS SOLD]
+)
+```
+
+**Explanation:**
+Compares number of cars sold this year vs last year.
+
+---
+
+ 1️⃣5️⃣ YOY AVG PRICE GROWTH
+
+```DAX
+YOY AVG PRICE GROWTH =
+DIVIDE (
+    [YTD AVG PRICE] - [PYTD AVG PRICE],
+    [PYTD AVG PRICE]
+)
+```
+
+**Explanation:**
+Shows whether average car prices are increasing or decreasing YoY.
+
+---
+
+ 🔹 KPI & Difference Measures
+
+ 1️⃣6️⃣ SALES DIFFERENCE
+
+```DAX
+SALES DIFFERENCE =
+[YTD TOTAL SALES] - [PYTD TOTAL SALES]
+```
+
+**Explanation:**
+Shows absolute difference between current year and last year sales.
+
+---
+1️⃣7️⃣ SALES DIFF COLOR
+
+```DAX
+SALES DIFF COLOR =
+IF (
+    [SALES DIFFERENCE] >= 0,
+    "Green",
+    "Red"
+)
+```
+
+**Explanation:**
+Used for conditional formatting:
+
+* Green → Positive growth
+* Red → Negative growth
+
+---
+
+ 1️⃣8️⃣ MTD KPI
+
+```DAX
+MTD KPI =
+IF (
+    [MTD TOTAL SALES] >= [PYTD TOTAL SALES],
+    1,
+    0
+)
+```
+
+**Explanation:**
+Binary KPI logic used for icons or indicators.
+
+---
+
+ 1️⃣9️⃣ MTD AVG PRICE KPI
+
+```DAX
+MTD AVG PRICE KPI =
+IF (
+    [MTD AVG PRICE] >= [PYTD AVG PRICE],
+    1,
+    0
+)
+```
+
+---
+
+2️⃣0️⃣ MTD CARS SOLD KPI
+
+```DAX
+MTD CARS SOLD KPI =
+IF (
+    [MTD CARS SOLD] >= [PYTD CARS SOLD],
+    1,
+    0
+)
+```
+
+
  📊 Key Insights from the Car Sales Dashboard
 
 🔹 1. Overall Sales Performance
